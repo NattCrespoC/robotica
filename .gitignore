@@ -1,0 +1,19 @@
+# Virtual environments
+.venv/
+**/.venv/
+venv/
+env/
+
+# Python caches
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Blender auto-backups
+*.blend1
+*.blend2
+
+# OS / Editor
+.DS_Store
+Thumbs.db

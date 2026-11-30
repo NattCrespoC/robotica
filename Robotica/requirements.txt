@@ -1,0 +1,5 @@
+mediapipe
+opencv-python
+numpy
+# ROS 2 (rclpy, sensor_msgs) se instala con el entorno ROS 2, no por pip.
+# Blender usa su propio Python; ejecutar blender_consumer.py dentro de Blender (Alt+P).
