@@ -1,0 +1,69 @@
+Prompt 1: Hacer el proyecto según los PDF (rúbrica y guía), sin usar URL en MediaPipe.
+   -> Camino 1 (Ingeniería pura + spec-driven).
+   -> Se usa mp.solutions.pose (el modelo viene dentro del paquete pip;
+      no se descarga ningún .task desde internet).
+   -> Archivos: spec.md, producer.py, one_euro.py, blender_consumer.py,
+      ros2_joint_publisher.py, requirements.txt
+
+Prompt 2: "¿Puedo hacer modificaciones en vivo?"
+   -> Sí: todo corre local. Cambias el código y reinicias.
+   -> Se corrigió blender_consumer.py para poder recargarlo con Alt+P
+      sin error de registro de clase.
+
+Prompt 3: "¿Cómo hago que se mueva solo la cabeza o un brazo?"
+   -> Se añadió ACTIVE_GROUPS en blender_consumer.py
+      (head, arm_L, arm_R, leg_L, leg_R).
+   -> Lo apagado vuelve a pose de reposo (cuaternión identidad).
+   -> En ROS 2: lista ACTIVE en ros2_joint_publisher.py.
+
+Prompt 4: Guía de defensa oral (7 min + minuto 8).
+   -> Se mapeó qué mostrar en cada minuto y dónde están las
+      mutaciones probables (ver sección 5).
+
+Prompt 5: "¿Le puedes poner un esqueleto a la figura?" (.blend)
+   -> No se puede abrir/modificar .blend aquí. Se entregó auto_rig.py
+      (crea Armature ajustado a la malla + pesos automáticos).
+
+Prompt 6: "Ya tengo el esqueleto (FBX), ¿cómo lo adapto?"
+   -> El FBX solo traía la malla (sin huesos).
+   -> blender_consumer.py ahora detecta solo los nombres de huesos
+      (Mixamo, Rigify, Unreal, Tripo) y permite OVERRIDES manuales.
+
+Prompt 7: Tu descripción de tu implementación (12 puntos, ángulos, límites,
+   guardia, JointState de 12 articulaciones, URDF).
+   -> Se comparó con mis archivos: los tuyos son distintos y van más
+      allá (límites de codo 145°, guardia de brazo, URDF).
+   -> Recomendaciones: spec.md debe coincidir con tu código real;
+      probar ROS 2 antes de decir que está validado.
+
+Prompt 8: "Mi malla se deforma" -> fix_deform.py
+   -> Aplica modificadores (Skin/Mirror/Subdivisión), aplica
+      transformaciones, resetea la pose, enciende Deform en huesos y
+      recalcula pesos automáticos.
+   -> Corrección posterior: ahora también aplica rotación al Armature
+      y lo deja en pose de reposo antes de emparentar.
+
+Prompt 9: "Crea un archivo que me modele un hombre con huesos" -> build_humanoid.py
+   -> Cuerpo con volumen (Skin + Subdivisión), Armature de 17 huesos en
+      pose A, pesos automáticos. Nombres compatibles con el consumidor.
+
+Prompt 10: "¿Lo puedes dimensionar mejor?"
+    -> Parámetros en build_humanoid.py: HEIGHT, WIDTH, ARM_SCALE,
+       SHOULDER_X.
+
+Prompt 11: "¿Le das forma a la cara?" -> shape_face.py
+    -> Nariz, cejas, cuencas, pómulos, labios, mentón, mandíbula y
+       orejas, con parámetros. Es una base genérica: el rostro debe
+       basarse en TU foto (Sculpt Mode + imagen de referencia).
+
+Prompt 12: "¿Cómo se generaba el esqueleto automático?"
+    -> auto_rig.py, build_humanoid.py o Rigify (manual).
+
+Prompt 13: "¿Qué ejecuto para capturar mi movimiento?" (ver sección 3)
+
+Prompt 14: "El esqueleto se mueve pero la forma no" (emparentado)
+    -> Ctrl+P > "...con influencias automáticas" (ver sección 4).
+
+Prompt 15: Error "Influencia de huesos por calor: falla al buscar solución"
+    -> Ver sección 4 (limpieza de malla, Voxel Remesh, respaldo).
+

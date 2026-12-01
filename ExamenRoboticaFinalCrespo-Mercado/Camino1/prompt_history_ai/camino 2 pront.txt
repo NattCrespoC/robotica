@@ -1,0 +1,112 @@
+=====================================================
+MIS PROMPTS PARA HACER EL CAMINO 2 (en orden)
+=====================================================
+
+
+-----------------------------------------------------
+PROMPT 1 (el principal)
+-----------------------------------------------------
+
+CAMINO 2 (grabando y con FreeMoCap)
+
+1. La herramienta que usé es FreeMoCap porque es gratis y corre en mi laptop. Las opciones en la nube (DeepMotion, QuickMagic) en su versión gratis solo aceptan clips de 20 a 30 segundos, y mi grabación duró unos 79 aproximadamente.
+
+2. Para grabar y exportar bueno... grabé con una sola cámara y FreeMoCap calculó el esqueleto en 3D; luego lo exporté a un archivo BVH (animación). Con una sola cámara la profundidad sale plana y el esqueleto me aparecía acostado, así que le puse un parche que lo traslada sin rotarlo.
+
+3. Retargeting (pasar la animación a mi muñeco): la animación de FreeMoCap parte en T-pose (brazos a 90°) y mi muñeco en pose A (45°). Si copiaba el movimiento directo, los brazos quedaban desviados 45°. Lo resolví calibrando una vez: puse un objeto auxiliar (empty) por hueso con la diferencia de pose y una restricción Copy Rotation. Solo copio rotaciones, nunca posiciones, así el muñeco no se deforma.
+
+4. Datos para ROS 2 use un script recorre la animación fotograma a fotograma, calcula los ángulos de hombros y codos, los recorta a los límites del robot y guarda un archivo CSV (tiempo y posiciones en radianes).
+
+
+Diferencia entre los dos:
+el Camino 1 funciona en vivo, con retraso de unos 15 a 20 ms;
+
+el Camino 2 es offline, sirve para generar animaciones y trayectorias que se pueden repetir. quiero realizar esto como lo hago? paso a paso con expliacion para entender
+
+
+-----------------------------------------------------
+PROMPT 2
+-----------------------------------------------------
+
+haber como subo el video  o que hago paso a paso
+
+
+-----------------------------------------------------
+PROMPT 3 (error al abrir FreeMoCap)
+-----------------------------------------------------
+
+C:\Users\LENOVO\Downloads\Camino2>freemocap
+(salida de la terminal con el error:)
+ImportError: DLL load failed while importing QtCore: No se encontró el proceso especificado.
+(Python en la ruta: python38, FreeMoCap v1.0.28)
+
+
+-----------------------------------------------------
+PROMPT 4
+-----------------------------------------------------
+
+C:\Users\LENOVO\Downloads\Camino2>py -3.11 -m venv freemocap_env
+No suitable Python runtime found
+Pass --list (-0) to see all detected environments on your machine
+or set environment variable PYLAUNCHER_ALLOW_INSTALL to use winget
+or open the Microsoft Store to the requested version.
+
+
+-----------------------------------------------------
+PROMPT 5
+-----------------------------------------------------
+
+por terminal se puede hacer?
+
+
+-----------------------------------------------------
+PROMPT 6 (error de PowerShell)
+-----------------------------------------------------
+
+PS C:\Users\LENOVO\Downloads\Camino2> cd C:\Users\LENOVO\Downloads\Camino2
+>> py -3.11 -m venv freemocap_env
+>> freemocap_env\Scripts\activate
+freemocap_env\Scripts\activate : No se puede cargar el archivo ...\Activate.ps1 porque la ejecución de scripts está deshabilitada en este sistema.
+(PSSecurityException / UnauthorizedAccess)
+
+
+-----------------------------------------------------
+PROMPT 7
+-----------------------------------------------------
+
+Cuantos segundo debe ser el video y como debe realizarse
+
+
+-----------------------------------------------------
+PROMPT 8
+-----------------------------------------------------
+
+como usar el fremocap
+
+
+-----------------------------------------------------
+PROMPT 9
+-----------------------------------------------------
+
+En freemocap no carga el video
+
+-----------------------------------------------------
+PROMPT 10 (con el script de Blender adjunto)
+-----------------------------------------------------
+
+[Adjunto: script de Blender "Consumidor Blender: Modal Operator + socket
+no bloqueante" que recibe landmarks de MediaPipe por UDP puerto 5005]
+
+aca esta cumpliento todo lo que propone?
+
+[Log de FreeMoCap:]
+[2026-11-29T22:19:22] Opening `Import Videos` dialog...
+[2026-11-29T22:19:33] WARNING: FFmpeg not found, synchronization will not run.
+[2026-11-29T22:19:38] Synchronize videos selected, videos will be synchronized before importing.
+[2026-11-29T22:19:51] ERROR: FFmpeg not found, cannot run synchronization or import videos - please install ffmpeg and add it to your path.
+
+-----------------------------------------------------
+PROMPT 11 
+-----------------------------------------------------
+Ya no lo realizare en freemocap, usare Quickmagic, gracias por la ayuda
+

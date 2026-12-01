@@ -1,0 +1,52 @@
+{
+  "header": {
+    "stamp": {
+      "sec": 1698754321,
+      "nanosec": 50000000
+    },
+    "frame_id": ""
+  },
+  "name": [
+    "hombro_izq",
+    "codo_izq",
+    "muneca_izq",
+    "cadera_izq",
+    "rodilla_izq",
+    "tobillo_izq",
+    "hombro_der",
+    "codo_der",
+    "muneca_der",
+    "cadera_der",
+    "rodilla_der",
+    "tobillo_der"
+  ],
+  "position": [
+    0.35,
+    1.05,
+    0.12,
+    0.08,
+    0.1,
+    0.02,
+    0.42,
+    0.62,
+    0.08,
+    0.05,
+    0.07,
+    -0.03
+  ],
+  "velocity": [
+    0.1,
+    0.85,
+    0.02,
+    0.0,
+    0.01,
+    0.0,
+    0.15,
+    -0.3,
+    0.01,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "effort": []
+}

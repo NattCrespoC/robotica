@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<robot name="mocap_humanoid">
+  <link name="pelvis"/>
+  <link name="spine"/>
+  <link name="chest"/>
+  <link name="neck"/>
+  <link name="head"/>
+  <link name="upper_arm_izq"/>
+  <link name="forearm_izq"/>
+  <link name="hand_izq"/>
+  <link name="thigh_izq"/>
+  <link name="shin_izq"/>
+  <link name="foot_izq"/>
+  <link name="upper_arm_der"/>
+  <link name="forearm_der"/>
+  <link name="hand_der"/>
+  <link name="thigh_der"/>
+  <link name="shin_der"/>
+  <link name="foot_der"/>
+
+  <joint name="spine_fixed" type="fixed">
+    <parent link="pelvis"/><child link="spine"/><origin xyz="0 0 0.13"/>
+  </joint>
+  <joint name="chest_fixed" type="fixed">
+    <parent link="spine"/><child link="chest"/><origin xyz="0 0 0.20"/>
+  </joint>
+  <joint name="neck_fixed" type="fixed">
+    <parent link="chest"/><child link="neck"/><origin xyz="0 0 0.25"/>
+  </joint>
+  <joint name="head_fixed" type="fixed">
+    <parent link="neck"/><child link="head"/><origin xyz="0 0 0.07"/>
+  </joint>
+
+  <joint name="hombro_izq" type="revolute">
+    <parent link="chest"/><child link="upper_arm_izq"/>
+    <origin xyz="0 0.19 0.21"/><axis xyz="1 0 0"/>
+    <limit lower="0" upper="2.617994" effort="20" velocity="4"/>
+  </joint>
+  <joint name="codo_izq" type="revolute">
+    <parent link="upper_arm_izq"/><child link="forearm_izq"/>
+    <origin xyz="0 0 -0.28"/><axis xyz="0 1 0"/>
+    <limit lower="0" upper="2.530727" effort="15" velocity="4"/>
+  </joint>
+  <joint name="muneca_izq" type="revolute">
+    <parent link="forearm_izq"/><child link="hand_izq"/>
+    <origin xyz="0 0 -0.25"/><axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.570796" effort="5" velocity="5"/>
+  </joint>
+  <joint name="cadera_izq" type="revolute">
+    <parent link="pelvis"/><child link="thigh_izq"/>
+    <origin xyz="0 0.09 0"/><axis xyz="0 1 0"/>
+    <limit lower="0" upper="2.094395" effort="30" velocity="3"/>
+  </joint>
+  <joint name="rodilla_izq" type="revolute">
+    <parent link="thigh_izq"/><child link="shin_izq"/>
+    <origin xyz="0 0 -0.42"/><axis xyz="0 1 0"/>
+    <limit lower="0" upper="2.530727" effort="25" velocity="3"/>
+  </joint>
+  <joint name="tobillo_izq" type="revolute">
+    <parent link="shin_izq"/><child link="foot_izq"/>
+    <origin xyz="0 0 -0.42"/><axis xyz="0 1 0"/>
+    <limit lower="-0.872665" upper="0.523599" effort="10" velocity="3"/>
+  </joint>
+
+  <joint name="hombro_der" type="revolute">
+    <parent link="chest"/><child link="upper_arm_der"/>
+    <origin xyz="0 -0.19 0.21"/><axis xyz="-1 0 0"/>
+    <limit lower="0" upper="2.617994" effort="20" velocity="4"/>
+  </joint>
+  <joint name="codo_der" type="revolute">
+    <parent link="upper_arm_der"/><child link="forearm_der"/>
+    <origin xyz="0 0 -0.28"/><axis xyz="0 1 0"/>
+    <limit lower="0" upper="2.530727" effort="15" velocity="4"/>
+  </joint>
+  <joint name="muneca_der" type="revolute">
+    <parent link="forearm_der"/><child link="hand_der"/>
+    <origin xyz="0 0 -0.25"/><axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.570796" effort="5" velocity="5"/>
+  </joint>
+  <joint name="cadera_der" type="revolute">
+    <parent link="pelvis"/><child link="thigh_der"/>
+    <origin xyz="0 -0.09 0"/><axis xyz="0 1 0"/>
+    <limit lower="0" upper="2.094395" effort="30" velocity="3"/>
+  </joint>
+  <joint name="rodilla_der" type="revolute">
+    <parent link="thigh_der"/><child link="shin_der"/>
+    <origin xyz="0 0 -0.42"/><axis xyz="0 1 0"/>
+    <limit lower="0" upper="2.530727" effort="25" velocity="3"/>
+  </joint>
+  <joint name="tobillo_der" type="revolute">
+    <parent link="shin_der"/><child link="foot_der"/>
+    <origin xyz="0 0 -0.42"/><axis xyz="0 1 0"/>
+    <limit lower="-0.872665" upper="0.523599" effort="10" velocity="3"/>
+  </joint>
+</robot>
